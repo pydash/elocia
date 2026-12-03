@@ -70,7 +70,11 @@ export default function CreateSectionDialog({
 
   return (
     <>
-      <Button type="button" onClick={() => setIsOpen(true)}>
+      <Button
+        type="button"
+        onClick={() => setIsOpen(true)}
+        className="shrink-0 whitespace-nowrap cursor-pointer"
+      >
         Create Section
       </Button>
 

@@ -189,6 +189,12 @@ export function TeacherUploadVideoStepOnePage() {
 export function TeacherUploadVideoStepTwoPage() {
   const { videoFile, setVideoFile } =
     useOutletContext<TeacherUploadVideoContext>();
+  const navigate = useNavigate();
+
+  const handleNextStep = () => {
+    if (!videoFile) return;
+    navigate("../step-3");
+  };
 
   return (
     <section className="space-y-6 mt-6">
@@ -265,12 +271,15 @@ export function TeacherUploadVideoStepTwoPage() {
             Back
           </Button>
         </Link>
-        <Link to="../step-3">
-          <Button className="gap-2" disabled={!videoFile}>
-            Next Step
-            <ChevronRight className="size-5" />
-          </Button>
-        </Link>
+        <Button
+          type="button"
+          className="gap-2"
+          disabled={!videoFile}
+          onClick={handleNextStep}
+        >
+          Next Step
+          <ChevronRight className="size-5" />
+        </Button>
       </div>
     </section>
   );

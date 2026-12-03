@@ -7,6 +7,7 @@ import type { Unit } from "@/interfaces/curriculum.interface";
 
 import Button from "@/components/Button";
 import Input from "@/components/Input";
+import Separator from "@/components/Separator";
 import CreateUnitDialog from "@/components/teacher/CreateUnitDialog";
 import EditUnitDialog from "@/components/teacher/EditUnitDialog";
 import TopHeaderBar from "@/components/teacher/TopHeaderBar";
@@ -53,11 +54,11 @@ export default function TeacherUnitListPage() {
 
       <section className="p-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <h1 className="text-2xl font-bold">Units</h1>
+          <h1 className="heading-2 text-(--black)">Units</h1>
 
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <Input
-              className="w-full"
+              className="w-full sm:w-64 lg:w-72"
               type="search"
               placeholder="Search units..."
               value={searchQuery}
@@ -109,21 +110,31 @@ function UnitContent({
 
 function UnitCard({ unit, onRefresh }: { unit: Unit; onRefresh: () => void }) {
   return (
-    <article className="flex min-h-52 p-4 flex-col overflow-hidden rounded-2xl border border-(--border) shadow-sm transition hover:border-(--primary) hover:shadow-lg">
-      <div className="flex items-center justify-between mb-8">
-        <div className="flex items-center gap-3">
-          <span className="h-8 w-1 rounded-full bg-(--primary)" />
-          <h2 className="heading-3 text-(--black)">{unit.title}</h2>
+    <article className="flex min-h-52 p-4 flex-col overflow-hidden rounded-2xl border border-(--border) bg-white shadow-sm transition hover:border-(--primary) hover:shadow-lg">
+      <div className="flex items-start justify-between gap-3 mb-8">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="h-8 w-1 shrink-0 rounded-full bg-(--primary)" />
+          <div className="min-w-0">
+            <span className="caption uppercase text-(--ghost)">
+              Unit {unit.unit_number}
+            </span>
+            <h2 className="heading-3 text-(--black) truncate">{unit.title}</h2>
+          </div>
         </div>
         <EditUnitDialog unit={unit} onUpdated={onRefresh} />
       </div>
-      <div className="mt-auto pt-4">
-        <Link
-          to={`units/${unit.id}`}
-          className="text-sm font-medium text-(--primary) hover:underline"
-        >
-          <Button className="w-fit">View Details</Button>
-        </Link>
+      <div className="mt-auto space-y-4 pt-4">
+        <Separator />
+        <div>
+          <Link
+            to={`units/${unit.id}`}
+            className="text-sm font-medium text-(--primary) hover:underline"
+          >
+            <Button className="w-fit whitespace-nowrap cursor-pointer">
+              View Details
+            </Button>
+          </Link>
+        </div>
       </div>
     </article>
   );

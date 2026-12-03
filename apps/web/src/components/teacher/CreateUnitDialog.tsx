@@ -55,8 +55,14 @@ export default function CreateUnitDialog({
   };
 
   return (
-    <div>
-      <Button onClick={handleOpen}>Create Unit</Button>
+    <>
+      <Button
+        type="button"
+        onClick={handleOpen}
+        className="shrink-0 whitespace-nowrap cursor-pointer"
+      >
+        Create Unit
+      </Button>
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
@@ -105,11 +111,17 @@ export default function CreateUnitDialog({
             )}
 
             <div className="flex justify-end gap-2">
-              <Button onClick={() => setIsOpen(false)} disabled={isCreating}>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setIsOpen(false)}
+                disabled={isCreating}
+              >
                 Cancel
               </Button>
 
               <Button
+                type="button"
                 onClick={handleCreateUnit}
                 disabled={!unitTitle.trim() || isCreating}
               >
@@ -119,6 +131,6 @@ export default function CreateUnitDialog({
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

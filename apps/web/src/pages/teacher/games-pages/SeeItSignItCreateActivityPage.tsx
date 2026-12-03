@@ -746,9 +746,11 @@ export function SeeItSignItCreateActivityStepThreePage() {
               Back
             </Button>
           </Link>
-          <Button variant="destructive">
-            Cancel <X />
-          </Button>
+          <Link to="/teacher/tasks">
+            <Button type="button" variant="destructive">
+              Cancel <X />
+            </Button>
+          </Link>
         </div>
         <div className="flex gap-4">
           <Button variant="ghost" className="gap-2">

@@ -171,11 +171,11 @@ export default function AddSignDialog({ stageId, gradeLevel = 1, onAdded }: AddS
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider leading-tight">
                     Visual Aid Picture / Illustration (Optional)
                   </label>
-                  <span className="text-[10px] font-semibold text-(--primary) bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                  <span className="inline-flex shrink-0 items-center whitespace-nowrap text-[10px] font-semibold text-(--primary) bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
                     Lesson Proper Card
                   </span>
                 </div>

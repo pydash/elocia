@@ -88,20 +88,20 @@ export default function TeacherLessonsPage() {
               Manage your curriculum, educational videos, and mini games.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <Input
               placeholder="Search curriculum, videos, or games..."
               leadingIcon={Search}
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               aria-label="Search curriculum, videos, or mini games"
-              className="w-full sm:w-auto"
+              className="w-full sm:w-64 lg:w-72"
             />
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <AddCurriculumDialog onCreated={refresh} />
-              <Link to="/teacher/tasks/upload/step-1">
-                <Button type="button" className="gap-2 bg-orange-500 hover:bg-orange-600 text-white cursor-pointer">
-                  <Video className="size-4" />
+              <Link to="/teacher/tasks/upload/step-1" className="shrink-0">
+                <Button type="button" className="gap-2 shrink-0 whitespace-nowrap cursor-pointer">
+                  <Video className="size-4 shrink-0" />
                   <span>Upload Video</span>
                 </Button>
               </Link>
@@ -133,9 +133,9 @@ export default function TeacherLessonsPage() {
               <h2 className="heading-3 text-(--black)">Educational Videos</h2>
               <div className="h-1 w-36 bg-(--primary) rounded-full" />
             </div>
-            <Link to="/teacher/tasks/upload/step-1">
-              <Button type="button" className="gap-2 bg-orange-500 hover:bg-orange-600 text-white cursor-pointer">
-                <Plus className="size-4" />
+            <Link to="/teacher/tasks/upload/step-1" className="shrink-0">
+              <Button type="button" className="gap-2 shrink-0 whitespace-nowrap cursor-pointer">
+                <Plus className="size-4 shrink-0" />
                 <span>Add Video</span>
               </Button>
             </Link>

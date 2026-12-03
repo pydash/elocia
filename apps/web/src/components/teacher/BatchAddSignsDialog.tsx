@@ -240,7 +240,7 @@ export default function BatchAddSignsDialog({
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-in fade-in">
-          <div className="w-full max-w-5xl rounded-4xl bg-(--bg) p-6 sm:p-8 shadow-2xl border border-(--border) flex flex-col max-h-[92vh]">
+          <div className="w-full max-w-5xl rounded-4xl bg-(--screen-light) p-6 sm:p-8 shadow-2xl border border-(--border) flex flex-col max-h-[92vh]">
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-(--border) pb-4">
               <div className="flex items-center gap-3">
